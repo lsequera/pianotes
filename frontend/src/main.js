@@ -2,6 +2,7 @@ import './style.css'
 
 const statusEl = document.getElementById('status');
 const logEl = document.getElementById('midi-log');
+let midiAccess = null; // Hold global/module-level reference to prevent garbage collection
 
 function logMessage(msg) {
   const timestamp = new Date().toISOString().split('T')[1].slice(0, -1);
@@ -47,6 +48,7 @@ function onStateChange(event) {
     if (port.state === 'connected') {
       updateStatus(true, port.name);
       logMessage(`Dispositivo conectado: ${port.name}`);
+      port.onmidimessage = onMIDIMessage; // Bind listener for dynamically connected device
     } else if (port.state === 'disconnected') {
       updateStatus(false);
       logMessage(`Dispositivo desconectado: ${port.name}`);
@@ -61,7 +63,7 @@ async function initMIDI() {
   }
 
   try {
-    const midiAccess = await navigator.requestMIDIAccess();
+    midiAccess = await navigator.requestMIDIAccess();
     logMessage("Acceso MIDI concedido.");
 
     midiAccess.onstatechange = onStateChange;
