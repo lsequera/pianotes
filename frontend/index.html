@@ -12,6 +12,17 @@
         <div id="status" class="status-disconnected">Desconectado</div>
       </header>
       <main>
+        <div id="piano-staff-container">
+          <svg id="piano-staff" viewBox="0 0 800 300">
+            <defs>
+              <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+            </defs>
+            <!-- Background & Staff Lines will be generated dynamically or styled -->
+          </svg>
+        </div>
         <textarea id="midi-log" readonly placeholder="Esperando eventos MIDI..."></textarea>
       </main>
     </div>
