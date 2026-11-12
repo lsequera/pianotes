@@ -1,29 +1,76 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pianotes - MIDI Logger</title>
+    <title>Pianotes - Gran Pentagrama Interactivo</title>
   </head>
   <body>
     <div id="app">
       <header>
-        <h1>Pianotes MVP</h1>
-        <div id="status" class="status-disconnected">Desconectado</div>
+        <div class="brand">
+          <h1>Pianotes 🎹</h1>
+          <span class="subtitle">Notación para Piano en Tiempo Real</span>
+        </div>
+        <div id="status" class="status-disconnected">Buscando dispositivos...</div>
       </header>
+
       <main>
+        <!-- Contenedor del Pentagrama SVG -->
         <div id="piano-staff-container">
-          <svg id="piano-staff" viewBox="0 0 800 300">
-            <defs>
-              <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="4" result="blur" />
-                <feComposite in="SourceGraphic" in2="blur" operator="over" />
-              </filter>
-            </defs>
-            <!-- Background & Staff Lines will be generated dynamically or styled -->
+          <svg id="piano-staff" viewBox="0 0 800 360" preserveAspectRatio="xMidYMid meet">
+            <!-- El contenido estático y dinámico se gestiona modularmente por staff-renderer.js -->
           </svg>
         </div>
-        <textarea id="midi-log" readonly placeholder="Esperando eventos MIDI..."></textarea>
+
+        <!-- Panel de Testing con Teclado de PC -->
+        <section id="keyboard-guide">
+          <div class="guide-header">
+            <div class="guide-title">
+              <span class="icon">⌨️</span>
+              <strong>Modo Testing con Teclado de PC:</strong>
+              <span>Toca notas directamente con tu teclado</span>
+            </div>
+            <div class="octave-controls">
+              <button id="oct-down" title="Bajar una octava (Tecla Z)">- Octava (Z)</button>
+              <span id="current-octave">Octava: 4 (Do Central = C4)</span>
+              <button id="oct-up" title="Subir una octava (Tecla X)">+ Octava (X)</button>
+            </div>
+          </div>
+          
+          <div class="virtual-keyboard-map">
+            <div class="key-item black" data-key="W"><span class="k-label">W</span><span class="n-label">C#</span></div>
+            <div class="key-item black" data-key="E"><span class="k-label">E</span><span class="n-label">D#</span></div>
+            <div class="key-item-spacer"></div>
+            <div class="key-item black" data-key="T"><span class="k-label">T</span><span class="n-label">F#</span></div>
+            <div class="key-item black" data-key="Y"><span class="k-label">Y</span><span class="n-label">G#</span></div>
+            <div class="key-item black" data-key="U"><span class="k-label">U</span><span class="n-label">A#</span></div>
+            <div class="key-item-spacer"></div>
+            <div class="key-item black" data-key="O"><span class="k-label">O</span><span class="n-label">C#+1</span></div>
+            <div class="key-item black" data-key="P"><span class="k-label">P</span><span class="n-label">D#+1</span></div>
+          </div>
+          <div class="virtual-keyboard-map white-row">
+            <div class="key-item white" data-key="A"><span class="k-label">A</span><span class="n-label">C</span></div>
+            <div class="key-item white" data-key="S"><span class="k-label">S</span><span class="n-label">D</span></div>
+            <div class="key-item white" data-key="D"><span class="k-label">D</span><span class="n-label">E</span></div>
+            <div class="key-item white" data-key="F"><span class="k-label">F</span><span class="n-label">F</span></div>
+            <div class="key-item white" data-key="G"><span class="k-label">G</span><span class="n-label">G</span></div>
+            <div class="key-item white" data-key="H"><span class="k-label">H</span><span class="n-label">A</span></div>
+            <div class="key-item white" data-key="J"><span class="k-label">J</span><span class="n-label">B</span></div>
+            <div class="key-item white" data-key="K"><span class="k-label">K</span><span class="n-label">C+1</span></div>
+            <div class="key-item white" data-key="L"><span class="k-label">L</span><span class="n-label">D+1</span></div>
+            <div class="key-item white" data-key=";"><span class="k-label">; / Ñ</span><span class="n-label">E+1</span></div>
+          </div>
+        </section>
+
+        <!-- Registro de Eventos MIDI -->
+        <section class="log-section">
+          <div class="log-header">
+            <span>Registro de Eventos MIDI</span>
+            <button id="clear-log">Limpiar registro</button>
+          </div>
+          <textarea id="midi-log" readonly placeholder="Esperando eventos MIDI o pulsaciones de teclado..."></textarea>
+        </section>
       </main>
     </div>
     <script type="module" src="/src/main.js"></script>
